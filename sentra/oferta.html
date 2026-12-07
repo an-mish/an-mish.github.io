@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Публичная оферта Sentra Concierge · Sentra Concierge</title>
+<meta name="description" content="Публичная оферта Sentra Concierge.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:    #1e1c18;
+  --bg2:   #252219;
+  --bg3:   #2c2820;
+  --card:  #1a1815;
+  --warm:  #2e2820;
+  --gold:  #b8843a;
+  --gold2: #d4a45c;
+  --text:  #ede5d8;
+  --text2: #b8ae9e;
+  --ink2:  #c0b5a5;
+  --line:  rgba(184,132,58,0.2);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { font-family: 'Inter', sans-serif; font-weight: 400; background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+
+/* ── SHARED ── */
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+.sec-tag { font-size: 0.68rem; letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 14px; font-weight: 500; }
+.sec-h2 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(1.9rem, 3.5vw, 2.8rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--text); }
+.gold-bar { width: 40px; height: 2px; background: var(--gold); margin-top: 20px; opacity: 0.8; }
+
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 28px; background: var(--gold); color: #1a1714;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; border: none; cursor: pointer; font-family: 'Inter', sans-serif;
+  transition: background 0.3s; white-space: nowrap;
+}
+.btn-gold:hover { background: var(--gold2); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 28px; border: 1px solid rgba(237,229,216,0.28); color: var(--text);
+  font-size: 0.78rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer; background: none; font-family: 'Inter', sans-serif;
+  transition: all 0.3s; white-space: nowrap;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── FLOAT TG ── */
+.float-tg {
+  position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+  width: 52px; height: 52px; border-radius: 50%; background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5); text-decoration: none;
+  transition: transform 0.3s, background 0.3s;
+}
+.float-tg:hover { transform: scale(1.1); background: var(--gold2); }
+.float-tg svg { width: 22px; fill: #1a1714; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 400; height: 64px;
+  background: rgba(28,26,22,0.97); border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px); display: flex; align-items: center;
+}
+.nav-inner {
+  width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 48px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; letter-spacing: 0.04em; white-space: nowrap; }
+.nav-logo em { font-style: italic; color: var(--gold2); }
+.nav-menu { display: flex; gap: 22px; align-items: center; list-style: none; }
+.nav-menu a { font-size: 0.74rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text2); text-decoration: none; transition: color 0.3s; white-space: nowrap; }
+.nav-menu a:hover { color: var(--text); }
+.nav-menu .nav-cta { padding: 8px 18px; border: 1px solid var(--line); color: var(--gold); transition: all 0.3s; }
+.nav-menu .nav-cta:hover { background: var(--gold); color: #1a1714; }
+.nav-lang { border: 1px solid var(--line); color: var(--gold); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; padding: 6px 14px; text-decoration: none; transition: all 0.3s; }
+.nav-lang:hover { background: var(--gold); color: #1a1714; }
+.nav-right { display: flex; align-items: center; gap: 12px; margin-left: 22px; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 12px 8px; background: none; border: none; }
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; padding-top: 64px;
+  background: #1e1b16; position: relative; overflow: hidden;
+  display: flex; align-items: center;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 70% 90% at 15% 50%, #2a2418 0%, #1a1714 55%, #111009 100%);
+}
+.hero-wrap {
+  width: 100%; max-width: 1100px; margin: 0 auto; padding: 40px 48px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; gap: 40px;
+  position: relative; z-index: 2;
+}
+.hero-tag { font-size: 0.67rem; letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold); margin-bottom: 26px; display: block; font-weight: 500; }
+.hero-h1 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(2.4rem, 4.2vw, 3.8rem); line-height: 1.08; color: var(--text); letter-spacing: -0.015em; margin-bottom: 22px; }
+.hero-h1 em { font-style: italic; color: var(--gold2); display: block; }
+.hero-p { font-size: 0.98rem; line-height: 1.85; color: var(--text2); margin-bottom: 18px; font-weight: 300; }
+.hero-p strong { color: var(--text); font-weight: 500; }
+.hero-p:last-of-type { margin-bottom: 40px; }
+.hero-btns { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.hero-btns .btn-gold,
+.hero-btns .btn-ghost { width: 100%; max-width: 300px; justify-content: center; }
+
+.hero-visual {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  padding: 40px 20px;
+}
+.hero-visual img {
+  width: 85%; max-width: 400px; height: auto; display: block;
+  position: relative; z-index: 1;
+  filter: drop-shadow(0 20px 50px rgba(0,0,0,0.8));
+}
+.hero-visual::after {
+  content: ''; position: absolute; top: 0; left: 0; width: 35%; height: 100%;
+  background: linear-gradient(to right, #1a1714 0%, transparent 100%);
+  z-index: 2; pointer-events: none;
+}
+.hero-visual::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 20%;
+  background: linear-gradient(to top, #1e1b16 0%, transparent 100%);
+  z-index: 2; pointer-events: none;
+}
+
+/* ── ABOUT ── */
+.about { background: var(--warm); padding: 100px 0; }
+.about-inner { max-width: 720px; }
+.about-inner .sec-h2 { margin-bottom: 8px; }
+.about-inner .gold-bar { margin-bottom: 30px; }
+.about-inner p { font-size: 1.05rem; line-height: 1.9; color: var(--ink2); margin-bottom: 16px; }
+.about-bullets { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 32px; }
+.about-bullets li { display: flex; align-items: center; gap: 16px; font-size: 1rem; color: var(--text); font-weight: 400; }
+.b-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(184,132,58,0.14); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.b-icon svg { width: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── SERVICES ── */
+.services { background: var(--bg2); padding: 100px 0; }
+.svc-top { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 52px; gap: 16px; }
+.svc-top-r { font-size: 0.97rem; color: var(--text2); line-height: 1.8; max-width: 480px; font-weight: 300; }
+
+.acc { border-top: 1px solid var(--line); }
+.acc-item { border-bottom: 1px solid var(--line); }
+.acc-head {
+  width: 100%; background: none; border: none; cursor: pointer;
+  padding: 26px 0; display: flex; align-items: center; gap: 22px;
+  text-align: left; transition: color 0.3s; font-family: inherit;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.acc-head:hover .acc-title { color: var(--gold2); }
+.acc-num { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.4rem; color: var(--gold); opacity: 0.45; min-width: 32px; line-height: 1; }
+.acc-title { font-family: 'Playfair Display', serif; font-style: normal; font-weight: 700; font-size: 1.15rem; color: var(--text); flex: 1; line-height: 1.3; transition: color 0.3s; }
+.acc-arrow { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.3s; }
+.acc-arrow svg { width: 12px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; transition: transform 0.4s; }
+.acc-item.open .acc-arrow { background: rgba(184,132,58,0.14); }
+.acc-item.open .acc-arrow svg { transform: rotate(180deg); }
+.acc-body { max-height: 0; overflow: hidden; transition: max-height 0.45s ease; }
+.acc-item.open .acc-body { max-height: 1200px; }
+.acc-inner { padding: 4px 0 30px 54px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; list-style: none; }
+.acc-inner li { font-size: 0.97rem; color: var(--text2); line-height: 1.65; font-weight: 300; padding-left: 14px; position: relative; }
+.acc-inner li::before { content: ''; position: absolute; left: 0; top: 9px; width: 5px; height: 1.5px; background: var(--gold); }
+
+/* ── TARIFFS (layout from the Сайт4 version) ── */
+.tariffs { background: var(--bg2); padding: 100px 0; }
+.tariffs .sec-h2 { margin-bottom: 8px; }
+.tariffs-sub { font-size: 1rem; color: var(--text2); margin-top: 16px; margin-bottom: 52px; font-weight: 300; line-height: 1.7; }
+.tariffs-conditions { background: var(--card); padding: 32px 36px; border: 1px solid var(--line); }
+.tariffs-conditions h3 { font-family: 'Inter', sans-serif; font-size: 0.68rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; font-weight: 500; }
+.tariffs-conditions > p { font-size: 0.9rem; color: var(--text2); font-weight: 300; line-height: 1.7; }
+.tariffs-conditions ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.tariffs-conditions li { font-size: 0.9rem; color: var(--text2); font-weight: 300; line-height: 1.65; padding-left: 16px; position: relative; }
+.tariffs-conditions li::before { content: '—'; position: absolute; left: 0; color: var(--gold); font-size: 0.75rem; }
+.oneoff-box { margin-bottom: 52px; }
+.oneoff-box .tariffs-conditions { margin-bottom: 2px; }
+.one-off { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); }
+.one-off-item { background: var(--card); padding: 32px 28px; }
+.one-off-label { font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; display: block; font-weight: 500; }
+.one-off-price { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.3rem; color: var(--text); margin-bottom: 10px; }
+.one-off-desc { font-size: 0.85rem; color: var(--text2); font-weight: 300; line-height: 1.65; }
+
+.tariffs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); margin-bottom: 2px; }
+.plan { background: var(--card); padding: 44px 32px; position: relative; display: flex; flex-direction: column; }
+.plan-label { font-size: 0.65rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: block; font-weight: 500; }
+.plan-price { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(1.6rem, 2.5vw, 2.2rem); color: var(--text); line-height: 1; margin-bottom: 6px; }
+.plan-period { font-size: 0.78rem; color: var(--text2); margin-bottom: 28px; }
+.plan-params { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.plan-params li { font-size: 0.88rem; color: var(--text2); font-weight: 300; line-height: 1.5; }
+.plan-params li strong { color: var(--text); font-weight: 500; display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
+.plan-examples { list-style: none; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.plan-examples li { font-size: 0.85rem; color: var(--text2); font-weight: 300; padding-left: 12px; position: relative; line-height: 1.5; }
+.plan-examples li::before { content: ''; position: absolute; left: 0; top: 8px; width: 4px; height: 1.5px; background: var(--gold); }
+.plan-private-text { font-size: 0.9rem; color: var(--text2); font-weight: 300; line-height: 1.8; margin-bottom: 22px; }
+.plan-disc { list-style: none; display: flex; flex-direction: column; gap: 2px; background: var(--line); margin-top: auto; }
+.plan-disc li { background: var(--warm); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 0.85rem; color: var(--text2); font-weight: 300; line-height: 1.45; }
+.plan-disc .discount-val { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--gold); white-space: nowrap; }
+
+.tariffs-extra { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); margin-bottom: 2px; }
+.tariffs-box { background: var(--card); padding: 36px 32px; }
+.tariffs-box h3 { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1.1rem; color: var(--text); margin-bottom: 16px; }
+.tariffs-box p { font-size: 0.9rem; color: var(--text2); font-weight: 300; line-height: 1.75; }
+.tariffs-box .btn-gold { margin-top: 22px; }
+
+/* ── CASES (layout from the Сайт4 version) ── */
+.cases { background: var(--bg); padding: 100px 0; }
+.cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-top: 52px; background: var(--line); }
+.case-card { background: var(--card); padding: 44px 36px; position: relative; }
+.case-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(to right, var(--gold), transparent); }
+.case-num { font-family: 'Playfair Display', serif; font-style: italic; font-size: 2.5rem; color: var(--gold); opacity: 0.22; line-height: 1; display: block; margin-bottom: 8px; }
+.case-tag { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; display: block; font-weight: 500; }
+.case-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; color: var(--text); margin-bottom: 14px; line-height: 1.3; }
+.case-context, .case-done { font-size: 0.88rem; color: var(--text2); margin-bottom: 10px; font-weight: 300; line-height: 1.65; }
+.case-done { margin-bottom: 14px; }
+.case-lbl { color: var(--text); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.case-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.95rem; color: var(--gold2); line-height: 1.6; padding-top: 14px; border-top: 1px solid var(--line); }
+
+/* ── CONTACT ── */
+.contact { background: var(--bg3); padding: 100px 0; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+.contact-left .sec-h2 { margin-bottom: 10px; }
+.contact-left .gold-bar { margin-bottom: 28px; }
+.contact-left > p { font-size: 1rem; color: var(--text2); line-height: 1.85; margin-bottom: 32px; font-weight: 300; }
+.c-links { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+.c-link { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text2); font-size: 0.97rem; font-weight: 300; transition: color 0.3s; }
+a.c-link:hover { color: var(--gold2); }
+.c-link svg { width: 18px; flex-shrink: 0; opacity: 0.5; }
+
+.contact-form { background: var(--card); padding: 40px 36px; border: 1px solid var(--line); }
+.form-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.3rem; color: var(--text); margin-bottom: 28px; }
+.field { margin-bottom: 18px; }
+.field label { display: block; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text2); margin-bottom: 8px; font-weight: 500; }
+.field input, .field textarea {
+  width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+  padding: 13px 16px; color: var(--text); font-family: 'Inter', sans-serif;
+  font-size: 0.97rem; font-weight: 300; outline: none; resize: none; border-radius: 0;
+  transition: border-color 0.3s;
+}
+.field input:focus, .field textarea:focus { border-color: var(--gold); }
+.field input::placeholder, .field textarea::placeholder { color: rgba(184,174,158,0.35); }
+.field textarea { height: 100px; }
+.consent { display: flex; align-items: flex-start; gap: 12px; margin: 4px 0 22px; font-size: 0.88rem; color: var(--text2); line-height: 1.55; cursor: pointer; }
+.consent input { flex-shrink: 0; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--gold); cursor: pointer; }
+.consent a, .form-privacy a { color: var(--gold2); text-decoration: underline; text-underline-offset: 3px; }
+.form-note { font-size: 0.8rem; color: var(--text2); opacity: 0.75; margin-top: 12px; line-height: 1.55; }
+.form-note + .form-note { margin-top: 4px; }
+.form-privacy { font-size: 0.8rem; margin-top: 14px; }
+
+/* ── FOOTER ── */
+footer { background: #111009; padding: 26px 0; border-top: 1px solid var(--line); }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+.footer-logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.95rem; color: rgba(237,229,216,0.28); text-decoration: none; }
+.footer-logo em { font-style: italic; color: rgba(184,132,58,0.38); }
+.footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+.footer-links a { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(237,229,216,0.38); text-decoration: none; transition: color 0.3s; }
+.footer-links a:hover { color: rgba(237,229,216,0.7); }
+.footer-copy { font-size: 0.7rem; color: rgba(237,229,216,0.38); letter-spacing: 0.06em; }
+.footer-legal { width: 100%; display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 14px; border-top: 1px solid rgba(184,132,58,0.1); }
+.footer-legal a { font-size: 0.74rem; color: rgba(237,229,216,0.45); text-decoration: none; transition: color 0.3s; }
+.footer-legal a:hover { color: var(--gold2); }
+
+/* ── RESPONSIVE ── */
+@media(max-width: 1060px) {
+  .nav-menu { display: none; }
+  .nav-inner .nav-right { margin-left: auto; }
+  .nav-lang { padding: 9px 14px; }
+  .hamburger { display: flex; }
+  nav.open .nav-menu {
+    display: flex; position: absolute; top: 64px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: rgba(28,26,22,0.99); border-bottom: 1px solid var(--line);
+    padding: 8px 48px 24px; max-height: calc(100vh - 64px); overflow-y: auto;
+  }
+  nav.open .nav-menu li a { display: block; padding: 14px 0; font-size: 0.85rem; border-bottom: 1px solid rgba(184,132,58,0.1); }
+  nav.open .nav-menu .nav-cta { margin-top: 16px; text-align: center; padding: 14px 18px; border: 1px solid var(--line); }
+}
+@media(max-width: 960px) {
+  .wrap, .nav-inner { padding: 0 24px; }
+  nav.open .nav-menu { padding: 8px 24px 24px; }
+  .hero-wrap { grid-template-columns: 1fr; padding: 40px 24px; }
+  .hero-visual { display: none; }
+  .about, .services, .tariffs, .cases, .contact { padding: 72px 0; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .tariffs-grid, .one-off, .tariffs-extra, .cases-grid { grid-template-columns: 1fr; }
+  footer { padding: 22px 0; }
+}
+@media(max-width: 600px) {
+  .hero-h1 { font-size: clamp(2rem, 7vw, 2.8rem); }
+  .hero-btns .btn-gold, .hero-btns .btn-ghost { max-width: 100%; }
+  .svc-top { flex-direction: column; align-items: flex-start; }
+  .acc-inner { grid-template-columns: 1fr; padding-left: 32px; }
+  .acc-inner li { font-size: 1rem; }
+  .float-tg { bottom: 20px; right: 20px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  /* Tariffs on mobile: no text smaller than 15px, big buttons */
+  .tariffs .sec-tag { font-size: 0.95rem; letter-spacing: 0.3em; }
+  .tariffs-conditions, .tariffs-box, .one-off-item { padding: 28px 22px; }
+  .plan { padding: 34px 22px; }
+  .tariffs-conditions h3, .one-off-label, .plan-label, .plan-params li strong { font-size: 0.95rem; letter-spacing: 0.12em; }
+  .tariffs-sub, .tariffs-conditions > p, .tariffs-conditions li, .one-off-desc, .plan-period, .plan-params li, .plan-examples li,
+  .plan-private-text, .plan-disc li, .tariffs-box p { font-size: 1rem; }
+  .tariffs-conditions li::before { font-size: 1rem; }
+  .tariffs-box .btn-gold, .contact-left .btn-gold, .form-submit { width: 100%; justify-content: center; padding: 17px 20px; font-size: 0.95rem; }
+  .case-card { padding: 34px 22px; }
+  .case-context, .case-done, .case-quote { font-size: 1rem; }
+  .case-tag, .case-lbl { font-size: 0.8rem; }
+  .contact-form { padding: 30px 22px; }
+  .consent, .form-note, .form-privacy { font-size: 0.94rem; }
+  .field input, .field textarea { font-size: 1rem; }
+  .footer-legal { flex-direction: column; gap: 10px; }
+  .footer-legal a { font-size: 0.85rem; }
+}
+
+/* ── CONSENT PAGE ── */
+.doc { padding: 130px 0 90px; min-height: 80vh; }
+.doc-inner { max-width: 760px; }
+.doc-inner .sec-h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+.doc-inner .gold-bar { margin-bottom: 32px; }
+.doc-text { font-size: 1.05rem; line-height: 1.9; color: var(--ink2); margin-bottom: 18px; }
+.doc-text a, .doc-links a { color: var(--gold2); }
+.doc-meta { font-size: 0.9rem; color: var(--text2); margin-bottom: 28px; }
+.doc-links { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 0.97rem; }
+
+.doc-body h2 { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1.3rem; color: var(--text); margin: 38px 0 14px; line-height: 1.35; }
+.doc-body p { font-size: 1rem; line-height: 1.85; color: var(--ink2); margin-bottom: 14px; }
+.doc-body strong { color: var(--text); font-weight: 500; }
+.doc-body a { color: var(--gold2); }
+.doc-warn { border: 1px solid #c9a227; background: rgba(201,162,39,0.12); color: #f0d27a !important; padding: 12px 16px; }
+mark.todo { background: #c9a227; color: #1a1714; padding: 0 4px; font-weight: 600; }
+@media(max-width: 600px) { .doc-body p { font-size: 1rem; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index_new.html#home" class="nav-logo">Sentra <em>Concierge</em></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index_new.html#about">О нас</a></li>
+      <li><a href="index_new.html#services">Услуги</a></li>
+      <li><a href="index_new.html#tariffs">Тарифы</a></li>
+      <li><a href="index_new.html#cases">Кейсы</a></li>
+      <li><a href="index_new.html#contact">Контакты</a></li>
+      <li><a href="index_new.html#form" class="nav-cta">Обсудить задачу</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="en_new.html" class="nav-lang" hreflang="en" lang="en">EN</a>
+      <button class="hamburger" id="burger" type="button" aria-label="Меню" aria-controls="navMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<main class="doc">
+  <div class="wrap">
+    <div class="doc-inner doc-body">
+      <span class="sec-tag">Sentra Concierge</span>
+      <h1 class="sec-h2">Публичная оферта Sentra Concierge</h1>
+      <div class="gold-bar"></div>
+<p class="doc-warn">Рабочая редакция. Перед публикацией проверить порядок оформления поручения и чеков.</p>
+<p>Редакция от 4 декабря 2026 года. Вступает в силу в день публикации на сайте.</p>
+<h2>1. Исполнитель и предмет договора</h2>
+<p>Индивидуальный предприниматель Сергеева Ксения Валериановна, ИНН 666009651059, ОГРНИП 318774600522010, зарегистрированный Межрайонная инспекция ФНС России № 46 по г. Москве, оказывает услуги под наименованием Sentra Concierge. Настоящая публичная оферта определяет условия заключения договора с дееспособным физическим лицом, индивидуальным предпринимателем или организацией в лице уполномоченного представителя (далее «Заказчик»).</p>
+<p>Исполнитель предоставляет удалённую ассистентскую поддержку и консьерж-услуги. В согласованный заказ могут входить поиск и сравнение вариантов, деловая и личная организационная поддержка, подбор исполнителей, организация частных мероприятий, планирование поездок и координация отдельных бронирований.</p>
+<p>Доступны разовая задача, проект и регулярная поддержка по тарифу. Предмет, конкретный результат, стоимость, срок и иные существенные для заказа параметры фиксируются в подтверждении заказа.</p>
+<h2>2. Заявка, заказ и акцепт</h2>
+<p>2.1. Заказчик описывает задачу по электронной почте, в том числе через подготовленное формой сайта письмо, или в указанном на сайте мессенджере. Отправка заявки сама по себе не создаёт обязанности оплатить услуги. Первичное обсуждение запроса бесплатно. Платный поиск вариантов или иная работа начинается после отдельного согласования.</p>
+<p>2.2. До акцепта Исполнитель предоставляет Заказчику настоящую Оферту или ссылку на её действующую редакцию и направляет подтверждение заказа. В подтверждении указываются объём услуги и ожидаемый результат, стоимость в рублях, порядок оплаты, сроки или порядок их определения, согласованные расходы третьих лиц и, при подписке, тариф, период, лимит и применимый график.</p>
+<p>2.3. Акцептом является оплата согласованного заказа или первой части оплаты, указанной в подтверждении заказа, в пределах срока, отведённого для оплаты. Если согласована оплата после начала работы, акцептом является однозначное письменное подтверждение заказа с контактного адреса или аккаунта Заказчика. С момента акцепта Оферта и подтверждение заказа составляют договор.</p>
+<p>Если срок оплаты или срок действия условий поставщика истёк, Исполнитель до начала работы подтверждает Заказчику, сохраняются ли цена, наличие и ранее согласованные условия. При изменении условий Заказчик может их принять либо получить обратно перечисленную сумму за заказ, который стороны не согласовали.</p>
+<p>2.4. Существенные условия заказа, изменения и согласования расходов стороны фиксируют по электронной почте или в согласованном мессенджере. Переписка признаётся подтверждением согласования, если она позволяет установить отправителя и содержание сообщения. Условия заказа изменяются по соглашению сторон с соблюдением обязательных норм закона.</p>
+<h2>3. Оказание услуг</h2>
+<p>3.1. Исполнитель сообщает о принятии заказа, запрашивает необходимые сведения, выполняет согласованный объём работы и передаёт результат через согласованный канал. Срок ответа на первичное обращение и срок исполнения заказа могут различаться. Срок исполнения фиксируется в подтверждении заказа или согласуется в предусмотренном им порядке.</p>
+<p>3.2. Заказчик своевременно передаёт сведения и решения, необходимые для выполнения заказа. Если без них продолжить работу невозможно, Исполнитель сообщает об этом, указывает, что требуется, и согласует обновлённый срок с учётом уже выполненной работы.</p>
+<p>3.3. Когда фактический объём задачи меняется, Исполнитель до выполнения дополнительных работ сообщает их стоимость и срок. Дополнительные услуги и расходы требуют отдельного согласия Заказчика.</p>
+<p>3.4. Форму результата стороны определяют в заказе. Это может быть подборка, согласованный маршрут, подтверждение бронирования, организационный план, отчёт или иной согласованный результат. Если Заказчик обнаружил недостаток, он может сообщить о нём по контактам Исполнителя и воспользоваться предусмотренными законом способами защиты. Отсутствие ответа на сообщение о готовности не лишает Заказчика этих прав.</p>
+<h2>4. Стоимость и расчёты</h2>
+<p>4.1. Стоимость услуг Исполнителя указывается в подтверждении заказа. Начальные цены и условия тарифов можно посмотреть на сайте в разделе «Тарифы». Оплата производится по реквизитам Исполнителя либо иным способом, указанным в заказе. По расчётам Исполнитель выдаёт или направляет кассовый чек и иные документы в случаях, предусмотренных законодательством.</p>
+<p>4.2. Стоимость услуг Исполнителя и расходы на услуги или товары поставщиков согласуются отдельно. Заказчик оплачивает поставщиков напрямую, если стороны заранее не оформили отдельное письменное соглашение об оплате по поручению Заказчика. Сам по себе акцепт Оферты не даёт Исполнителю полномочия распоряжаться деньгами Заказчика или заключать сделки от его имени.</p>
+<p>4.3. Если стороны оформляют отдельное поручение, в нём фиксируются поставщик или критерии его выбора, предмет, предельная сумма, применимый курс и комиссии при их наличии, порядок предоставления отчёта, возврата остатка и возврата средств при отмене. Суммы на оплату поставщиков учитываются отдельно от вознаграждения Исполнителя.</p>
+<p>4.4. Оплата заказа не означает согласия Заказчика на последующие списания. Новый оплачиваемый период регулярной поддержки начинается после согласования и оплаты. Автоматическое продление со списанием средств по настоящей Оферте не применяется.</p>
+<h2>5. Поставщики, поездки и мероприятия</h2>
+<p>5.1. В заказе указывается, какие работы выполняет Исполнитель и какие услуги Заказчик приобретает у самостоятельных поставщиков. Если договор с поставщиком заключается напрямую, стоимость, правила оплаты, изменения и отмены его услуги доводятся до Заказчика в пределах согласованной работы до бронирования или оплаты, когда это зависит от Исполнителя.</p>
+<p>5.2. По настоящей Оферте в части путешествий Исполнитель оказывает организационную поддержку. Она может включать маршрут, подбор вариантов и координацию отдельных бронирований. Применимость законодательства о туристском продукте определяется фактическим составом услуг и схемой их реализации. Если запрос предполагает реализацию туристского продукта, договор оформляется в порядке, предусмотренном законодательством об основах туристской деятельности, с участием надлежащего поставщика туристского продукта.</p>
+<p>5.3. Стоимость и доступность услуг поставщиков могут меняться до подтверждения. При существенном изменении согласованных условий Исполнитель сообщает о нём Заказчику до оформления и запрашивает подтверждение. Исполнитель отвечает за собственные действия по договору, включая согласованные обязанности по координации и передаче информации, а также за иных лиц в случаях, когда такая ответственность предусмотрена законом.</p>
+<h2>6. Регулярная поддержка</h2>
+<p>6.1. Стоимость тарифа, период, лимит запросов, допустимые категории работ, график и число пользователей фиксируются до начала периода. Запрос относится к лимиту в соответствии с условиями выбранного тарифа. Задачи за пределами тарифа и проекты с несколькими этапами согласуются по составу и цене до начала дополнительной работы.</p>
+<p>6.2. Один раз за согласованный период подписки Заказчик может перенести остаток запросов на следующий оплаченный месяц обслуживания. В остальных случаях неиспользованный лимит истекает в конце соответствующего месяца. Правила учёта запросов не ограничивают право отказаться от договора и потребовать расчёт при прекращении обслуживания.</p>
+<p>6.3. Совершённые ранее оплаты, согласованный срок и объём уже оплаченного периода сохраняются при изменении тарифов на сайте. Для нового периода применяются условия, принятые Заказчиком при его оплате.</p>
+<h2>7. Отказ от заказа и возврат</h2>
+<p>7.1. Заказчик может отказаться от услуг в любое время, направив сообщение на электронный адрес Исполнителя. В расчёте при прекращении договора учитываются фактически понесённые, документально подтверждённые расходы, непосредственно связанные с этим заказом, и стоимость фактически оказанных услуг в пределах, допускаемых законом и применимыми условиями договора. Повторный учёт одной суммы не допускается.</p>
+<p>7.2. Исполнитель сообщает расчёт и возвращает подлежащую возврату сумму в течение 10 календарных дней со дня получения требования, если законом не предусмотрен более короткий срок. Отмена прямого бронирования у поставщика рассматривается по правилам поставщика и применимому закону. Когда возврат связан с отдельным поручением на оплату, Исполнитель предоставляет отчёт и действует по его условиям с соблюдением закона.</p>
+<p>7.3. При нарушении сроков, недостатках услуг или отказе Исполнителя, для которого законом предусмотрены особые последствия, применяются обязательные требования законодательства. В частности, право Исполнителя отказаться от исполнения договора осуществляется с соблюдением статьи 782 ГК РФ.</p>
+<h2>8. Конфиденциальность, претензии и редакции</h2>
+<p>8.1. Исполнитель использует сведения о заказе для согласования и оказания услуг и раскрывает их в необходимом объёме для исполнения договора или в случаях, предусмотренных законом. Обработка персональных данных описана в опубликованной на сайте Политике конфиденциальности. Когда требуется согласие, оно запрашивается отдельно.</p>
+<p>8.2. Претензию и запрос на возврат можно направить на sentraconcierge&#64;mail.ru или по почтовому адресу Исполнителя. Желательно указать имя, номер или описание заказа, требование и контакты для ответа. Настоящая Оферта сохраняет обязательные права потребителя, включая выбор подсудности в случаях, предусмотренных законом.</p>
+<p>8.3. К договору применяется право Российской Федерации с учётом обязательных норм, подлежащих применению. Новая редакция Оферты действует в отношении новых заказов с даты её публикации или указанной даты вступления в силу.</p>
+<h2>9. Реквизиты Исполнителя</h2>
+<p>ИП Сергеева Ксения Валериановна</p>
+<p>ИНН 666009651059, ОГРНИП 318774600522010</p>
+<p>Дата государственной регистрации 26.09.2018. Регистрирующий орган: Межрайонная инспекция ФНС России № 46 по г. Москве.</p>
+<p>Почтовый адрес для обращений 123154, г. Москва, ул. Маршала Тухачевского, д. 37/21, кв. 443</p>
+<p>Связь по заказам и претензиям sentraconcierge&#64;mail.ru, +7 (968) 428-48-58</p>
+<p><a href="https://sentraconcierge.ru/"><u>Сайт Sentra Concierge</u></a></p>
+
+      <div class="doc-links">
+        <a href="index_new.html">Назад на сайт</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <a href="index_new.html#home" class="footer-logo">Sentra <em>Concierge</em></a>
+      <div class="footer-links">
+        <a href="index_new.html#about">О нас</a>
+        <a href="index_new.html#services">Услуги</a>
+        <a href="index_new.html#tariffs">Тарифы</a>
+        <a href="index_new.html#cases">Кейсы</a>
+        <a href="index_new.html#contact">Контакты</a>
+      </div>
+      <p class="footer-copy">© 2026, Sentra Concierge. Создатель: Анна Мищихина.</p>
+      <div class="footer-legal">
+        <a href="policy.html">Политика конфиденциальности</a>
+        <a href="oferta.html">Публичная оферта</a>
+        <a href="agreement.html">Пользовательское соглашение</a>
+        <a href="soglasie.html">Согласие на обработку персональных данных</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Mobile menu
+(function () {
+  var nav = document.querySelector('nav');
+  var burger = document.getElementById('burger');
+  if (!nav || !burger) return;
+  burger.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('.nav-menu a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

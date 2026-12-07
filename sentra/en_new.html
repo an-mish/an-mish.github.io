@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentra Concierge, personal concierge and remote assistant support</title>
+<meta name="description" content="Sentra offers a personal concierge service and remote assistant support. We help with personal and business tasks in Russia and abroad, and organise tailor-made trips and private events from start to finish.">
+<link rel="alternate" hreflang="ru" href="https://sentraconcierge.ru/">
+<link rel="alternate" hreflang="en" href="https://sentraconcierge.ru/en.html">
+<link rel="alternate" hreflang="x-default" href="https://sentraconcierge.ru/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:    #1e1c18;
+  --bg2:   #252219;
+  --bg3:   #2c2820;
+  --card:  #1a1815;
+  --warm:  #2e2820;
+  --gold:  #b8843a;
+  --gold2: #d4a45c;
+  --text:  #ede5d8;
+  --text2: #b8ae9e;
+  --ink2:  #c0b5a5;
+  --line:  rgba(184,132,58,0.2);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { font-family: 'Inter', sans-serif; font-weight: 400; background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+
+/* ── SHARED ── */
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+.sec-tag { font-size: 0.68rem; letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 14px; font-weight: 500; }
+.sec-h2 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(1.9rem, 3.5vw, 2.8rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--text); }
+.gold-bar { width: 40px; height: 2px; background: var(--gold); margin-top: 20px; opacity: 0.8; }
+
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 28px; background: var(--gold); color: #1a1714;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; border: none; cursor: pointer; font-family: 'Inter', sans-serif;
+  transition: background 0.3s; white-space: nowrap;
+}
+.btn-gold:hover { background: var(--gold2); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 28px; border: 1px solid rgba(237,229,216,0.28); color: var(--text);
+  font-size: 0.78rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer; background: none; font-family: 'Inter', sans-serif;
+  transition: all 0.3s; white-space: nowrap;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── FLOAT TG ── */
+.float-tg {
+  position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+  width: 52px; height: 52px; border-radius: 50%; background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5); text-decoration: none;
+  transition: transform 0.3s, background 0.3s;
+}
+.float-tg:hover { transform: scale(1.1); background: var(--gold2); }
+.float-tg svg { width: 22px; fill: #1a1714; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 400; height: 64px;
+  background: rgba(28,26,22,0.97); border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px); display: flex; align-items: center;
+}
+.nav-inner {
+  width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 48px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; letter-spacing: 0.04em; white-space: nowrap; }
+.nav-logo em { font-style: italic; color: var(--gold2); }
+.nav-menu { display: flex; gap: 22px; align-items: center; list-style: none; }
+.nav-menu a { font-size: 0.74rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text2); text-decoration: none; transition: color 0.3s; white-space: nowrap; }
+.nav-menu a:hover { color: var(--text); }
+.nav-menu .nav-cta { padding: 8px 18px; border: 1px solid var(--line); color: var(--gold); transition: all 0.3s; }
+.nav-menu .nav-cta:hover { background: var(--gold); color: #1a1714; }
+.nav-lang { border: 1px solid var(--line); color: var(--gold); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; padding: 6px 14px; text-decoration: none; transition: all 0.3s; }
+.nav-lang:hover { background: var(--gold); color: #1a1714; }
+.nav-right { display: flex; align-items: center; gap: 12px; margin-left: 22px; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 12px 8px; background: none; border: none; }
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; padding-top: 64px;
+  background: #1e1b16; position: relative; overflow: hidden;
+  display: flex; align-items: center;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 70% 90% at 15% 50%, #2a2418 0%, #1a1714 55%, #111009 100%);
+}
+.hero-wrap {
+  width: 100%; max-width: 1100px; margin: 0 auto; padding: 40px 48px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; gap: 40px;
+  position: relative; z-index: 2;
+}
+.hero-tag { font-size: 0.67rem; letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold); margin-bottom: 26px; display: block; font-weight: 500; }
+.hero-h1 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(2.4rem, 4.2vw, 3.8rem); line-height: 1.08; color: var(--text); letter-spacing: -0.015em; margin-bottom: 22px; }
+.hero-h1 em { font-style: italic; color: var(--gold2); display: block; }
+.hero-p { font-size: 0.98rem; line-height: 1.85; color: var(--text2); margin-bottom: 18px; font-weight: 300; }
+.hero-p strong { color: var(--text); font-weight: 500; }
+.hero-p:last-of-type { margin-bottom: 40px; }
+.hero-btns { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.hero-btns .btn-gold,
+.hero-btns .btn-ghost { width: 100%; max-width: 300px; justify-content: center; }
+
+.hero-visual {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  padding: 40px 20px;
+}
+.hero-visual img {
+  width: 85%; max-width: 400px; height: auto; display: block;
+  position: relative; z-index: 1;
+  filter: drop-shadow(0 20px 50px rgba(0,0,0,0.8));
+}
+.hero-visual::after {
+  content: ''; position: absolute; top: 0; left: 0; width: 35%; height: 100%;
+  background: linear-gradient(to right, #1a1714 0%, transparent 100%);
+  z-index: 2; pointer-events: none;
+}
+.hero-visual::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 20%;
+  background: linear-gradient(to top, #1e1b16 0%, transparent 100%);
+  z-index: 2; pointer-events: none;
+}
+
+/* ── ABOUT ── */
+.about { background: var(--warm); padding: 100px 0; }
+.about-inner { max-width: 720px; }
+.about-inner .sec-h2 { margin-bottom: 8px; }
+.about-inner .gold-bar { margin-bottom: 30px; }
+.about-inner p { font-size: 1.05rem; line-height: 1.9; color: var(--ink2); margin-bottom: 16px; }
+.about-bullets { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 32px; }
+.about-bullets li { display: flex; align-items: center; gap: 16px; font-size: 1rem; color: var(--text); font-weight: 400; }
+.b-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(184,132,58,0.14); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.b-icon svg { width: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── SERVICES ── */
+.services { background: var(--bg2); padding: 100px 0; }
+.svc-top { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 52px; gap: 16px; }
+.svc-top-r { font-size: 0.97rem; color: var(--text2); line-height: 1.8; max-width: 480px; font-weight: 300; }
+
+.acc { border-top: 1px solid var(--line); }
+.acc-item { border-bottom: 1px solid var(--line); }
+.acc-head {
+  width: 100%; background: none; border: none; cursor: pointer;
+  padding: 26px 0; display: flex; align-items: center; gap: 22px;
+  text-align: left; transition: color 0.3s; font-family: inherit;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.acc-head:hover .acc-title { color: var(--gold2); }
+.acc-num { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.4rem; color: var(--gold); opacity: 0.45; min-width: 32px; line-height: 1; }
+.acc-title { font-family: 'Playfair Display', serif; font-style: normal; font-weight: 700; font-size: 1.15rem; color: var(--text); flex: 1; line-height: 1.3; transition: color 0.3s; }
+.acc-arrow { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.3s; }
+.acc-arrow svg { width: 12px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; transition: transform 0.4s; }
+.acc-item.open .acc-arrow { background: rgba(184,132,58,0.14); }
+.acc-item.open .acc-arrow svg { transform: rotate(180deg); }
+.acc-body { max-height: 0; overflow: hidden; transition: max-height 0.45s ease; }
+.acc-item.open .acc-body { max-height: 1200px; }
+.acc-inner { padding: 4px 0 30px 54px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; list-style: none; }
+.acc-inner li { font-size: 0.97rem; color: var(--text2); line-height: 1.65; font-weight: 300; padding-left: 14px; position: relative; }
+.acc-inner li::before { content: ''; position: absolute; left: 0; top: 9px; width: 5px; height: 1.5px; background: var(--gold); }
+
+/* ── TARIFFS (layout from the Сайт4 version) ── */
+.tariffs { background: var(--bg2); padding: 100px 0; }
+.tariffs .sec-h2 { margin-bottom: 8px; }
+.tariffs-sub { font-size: 1rem; color: var(--text2); margin-top: 16px; margin-bottom: 52px; font-weight: 300; line-height: 1.7; }
+.tariffs-conditions { background: var(--card); padding: 32px 36px; border: 1px solid var(--line); }
+.tariffs-conditions h3 { font-family: 'Inter', sans-serif; font-size: 0.68rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; font-weight: 500; }
+.tariffs-conditions > p { font-size: 0.9rem; color: var(--text2); font-weight: 300; line-height: 1.7; }
+.tariffs-conditions ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.tariffs-conditions li { font-size: 0.9rem; color: var(--text2); font-weight: 300; line-height: 1.65; padding-left: 16px; position: relative; }
+.tariffs-conditions li::before { content: '—'; position: absolute; left: 0; color: var(--gold); font-size: 0.75rem; }
+.oneoff-box { margin-bottom: 52px; }
+.oneoff-box .tariffs-conditions { margin-bottom: 2px; }
+.one-off { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); }
+.one-off-item { background: var(--card); padding: 32px 28px; }
+.one-off-label { font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; display: block; font-weight: 500; }
+.one-off-price { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.3rem; color: var(--text); margin-bottom: 10px; }
+.one-off-desc { font-size: 0.85rem; color: var(--text2); font-weight: 300; line-height: 1.65; }
+
+.tariffs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); margin-bottom: 2px; }
+.plan { background: var(--card); padding: 44px 32px; position: relative; display: flex; flex-direction: column; }
+.plan-label { font-size: 0.65rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: block; font-weight: 500; }
+.plan-price { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(1.6rem, 2.5vw, 2.2rem); color: var(--text); line-height: 1; margin-bottom: 6px; }
+.plan-period { font-size: 0.78rem; color: var(--text2); margin-bottom: 28px; }
+.plan-params { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.plan-params li { font-size: 0.88rem; color: var(--text2); font-weight: 300; line-height: 1.5; }
+.plan-params li strong { color: var(--text); font-weight: 500; display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
+.plan-examples { list-style: none; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.plan-examples li { font-size: 0.85rem; color: var(--text2); font-weight: 300; padding-left: 12px; position: relative; line-height: 1.5; }
+.plan-examples li::before { content: ''; position: absolute; left: 0; top: 8px; width: 4px; height: 1.5px; background: var(--gold); }
+.plan-private-text { font-size: 0.9rem; color: var(--text2); font-weight: 300; line-height: 1.8; margin-bottom: 22px; }
+.plan-disc { list-style: none; display: flex; flex-direction: column; gap: 2px; background: var(--line); margin-top: auto; }
+.plan-disc li { background: var(--warm); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 0.85rem; color: var(--text2); font-weight: 300; line-height: 1.45; }
+.plan-disc .discount-val { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--gold); white-space: nowrap; }
+
+.tariffs-extra { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); margin-bottom: 2px; }
+.tariffs-box { background: var(--card); padding: 36px 32px; }
+.tariffs-box h3 { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1.1rem; color: var(--text); margin-bottom: 16px; }
+.tariffs-box p { font-size: 0.9rem; color: var(--text2); font-weight: 300; line-height: 1.75; }
+.tariffs-box .btn-gold { margin-top: 22px; }
+
+/* ── CASES (layout from the Сайт4 version) ── */
+.cases { background: var(--bg); padding: 100px 0; }
+.cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-top: 52px; background: var(--line); }
+.case-card { background: var(--card); padding: 44px 36px; position: relative; }
+.case-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(to right, var(--gold), transparent); }
+.case-num { font-family: 'Playfair Display', serif; font-style: italic; font-size: 2.5rem; color: var(--gold); opacity: 0.22; line-height: 1; display: block; margin-bottom: 8px; }
+.case-tag { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; display: block; font-weight: 500; }
+.case-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; color: var(--text); margin-bottom: 14px; line-height: 1.3; }
+.case-context, .case-done { font-size: 0.88rem; color: var(--text2); margin-bottom: 10px; font-weight: 300; line-height: 1.65; }
+.case-done { margin-bottom: 14px; }
+.case-lbl { color: var(--text); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.case-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.95rem; color: var(--gold2); line-height: 1.6; padding-top: 14px; border-top: 1px solid var(--line); }
+
+/* ── CONTACT ── */
+.contact { background: var(--bg3); padding: 100px 0; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+.contact-left .sec-h2 { margin-bottom: 10px; }
+.contact-left .gold-bar { margin-bottom: 28px; }
+.contact-left > p { font-size: 1rem; color: var(--text2); line-height: 1.85; margin-bottom: 32px; font-weight: 300; }
+.c-links { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+.c-link { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text2); font-size: 0.97rem; font-weight: 300; transition: color 0.3s; }
+a.c-link:hover { color: var(--gold2); }
+.c-link svg { width: 18px; flex-shrink: 0; opacity: 0.5; }
+
+.contact-form { background: var(--card); padding: 40px 36px; border: 1px solid var(--line); }
+.form-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.3rem; color: var(--text); margin-bottom: 28px; }
+.field { margin-bottom: 18px; }
+.field label { display: block; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text2); margin-bottom: 8px; font-weight: 500; }
+.field input, .field textarea {
+  width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+  padding: 13px 16px; color: var(--text); font-family: 'Inter', sans-serif;
+  font-size: 0.97rem; font-weight: 300; outline: none; resize: none; border-radius: 0;
+  transition: border-color 0.3s;
+}
+.field input:focus, .field textarea:focus { border-color: var(--gold); }
+.field input::placeholder, .field textarea::placeholder { color: rgba(184,174,158,0.35); }
+.field textarea { height: 100px; }
+.consent { display: flex; align-items: flex-start; gap: 12px; margin: 4px 0 22px; font-size: 0.88rem; color: var(--text2); line-height: 1.55; cursor: pointer; }
+.consent input { flex-shrink: 0; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--gold); cursor: pointer; }
+.consent a, .form-privacy a { color: var(--gold2); text-decoration: underline; text-underline-offset: 3px; }
+.form-note { font-size: 0.8rem; color: var(--text2); opacity: 0.75; margin-top: 12px; line-height: 1.55; }
+.form-note + .form-note { margin-top: 4px; }
+.form-privacy { font-size: 0.8rem; margin-top: 14px; }
+
+/* ── FOOTER ── */
+footer { background: #111009; padding: 26px 0; border-top: 1px solid var(--line); }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+.footer-logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.95rem; color: rgba(237,229,216,0.28); text-decoration: none; }
+.footer-logo em { font-style: italic; color: rgba(184,132,58,0.38); }
+.footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+.footer-links a { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(237,229,216,0.38); text-decoration: none; transition: color 0.3s; }
+.footer-links a:hover { color: rgba(237,229,216,0.7); }
+.footer-copy { font-size: 0.7rem; color: rgba(237,229,216,0.38); letter-spacing: 0.06em; }
+.footer-legal { width: 100%; display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 14px; border-top: 1px solid rgba(184,132,58,0.1); }
+.footer-legal a { font-size: 0.74rem; color: rgba(237,229,216,0.45); text-decoration: none; transition: color 0.3s; }
+.footer-legal a:hover { color: var(--gold2); }
+
+/* ── RESPONSIVE ── */
+@media(max-width: 1060px) {
+  .nav-menu { display: none; }
+  .nav-inner .nav-right { margin-left: auto; }
+  .nav-lang { padding: 9px 14px; }
+  .hamburger { display: flex; }
+  nav.open .nav-menu {
+    display: flex; position: absolute; top: 64px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: rgba(28,26,22,0.99); border-bottom: 1px solid var(--line);
+    padding: 8px 48px 24px; max-height: calc(100vh - 64px); overflow-y: auto;
+  }
+  nav.open .nav-menu li a { display: block; padding: 14px 0; font-size: 0.85rem; border-bottom: 1px solid rgba(184,132,58,0.1); }
+  nav.open .nav-menu .nav-cta { margin-top: 16px; text-align: center; padding: 14px 18px; border: 1px solid var(--line); }
+}
+@media(max-width: 960px) {
+  .wrap, .nav-inner { padding: 0 24px; }
+  nav.open .nav-menu { padding: 8px 24px 24px; }
+  .hero-wrap { grid-template-columns: 1fr; padding: 40px 24px; }
+  .hero-visual { display: none; }
+  .about, .services, .tariffs, .cases, .contact { padding: 72px 0; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .tariffs-grid, .one-off, .tariffs-extra, .cases-grid { grid-template-columns: 1fr; }
+  footer { padding: 22px 0; }
+}
+@media(max-width: 600px) {
+  .hero-h1 { font-size: clamp(2rem, 7vw, 2.8rem); }
+  .hero-btns .btn-gold, .hero-btns .btn-ghost { max-width: 100%; }
+  .svc-top { flex-direction: column; align-items: flex-start; }
+  .acc-inner { grid-template-columns: 1fr; padding-left: 32px; }
+  .acc-inner li { font-size: 1rem; }
+  .float-tg { bottom: 20px; right: 20px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  /* Tariffs on mobile: no text smaller than 15px, big buttons */
+  .tariffs .sec-tag { font-size: 0.95rem; letter-spacing: 0.3em; }
+  .tariffs-conditions, .tariffs-box, .one-off-item { padding: 28px 22px; }
+  .plan { padding: 34px 22px; }
+  .tariffs-conditions h3, .one-off-label, .plan-label, .plan-params li strong { font-size: 0.95rem; letter-spacing: 0.12em; }
+  .tariffs-sub, .tariffs-conditions > p, .tariffs-conditions li, .one-off-desc, .plan-period, .plan-params li, .plan-examples li,
+  .plan-private-text, .plan-disc li, .tariffs-box p { font-size: 1rem; }
+  .tariffs-conditions li::before { font-size: 1rem; }
+  .tariffs-box .btn-gold, .contact-left .btn-gold, .form-submit { width: 100%; justify-content: center; padding: 17px 20px; font-size: 0.95rem; }
+  .case-card { padding: 34px 22px; }
+  .case-context, .case-done, .case-quote { font-size: 1rem; }
+  .case-tag, .case-lbl { font-size: 0.8rem; }
+  .contact-form { padding: 30px 22px; }
+  .consent, .form-note, .form-privacy { font-size: 0.94rem; }
+  .field input, .field textarea { font-size: 1rem; }
+  .footer-legal { flex-direction: column; gap: 10px; }
+  .footer-legal a { font-size: 0.85rem; }
+}
+
+/* ── CONSENT PAGE ── */
+.doc { padding: 130px 0 90px; min-height: 80vh; }
+.doc-inner { max-width: 760px; }
+.doc-inner .sec-h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+.doc-inner .gold-bar { margin-bottom: 32px; }
+.doc-text { font-size: 1.05rem; line-height: 1.9; color: var(--ink2); margin-bottom: 18px; }
+.doc-text a, .doc-links a { color: var(--gold2); }
+.doc-meta { font-size: 0.9rem; color: var(--text2); margin-bottom: 28px; }
+.doc-links { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 0.97rem; }
+</style>
+</head>
+<body>
+
+<!-- FLOAT TG -->
+<a href="https://t.me/sentra_concierge" class="float-tg" target="_blank" rel="noopener" aria-label="Telegram">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.17 13.879l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.978.68z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">Sentra <em>Concierge</em></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#tariffs">Pricing</a></li>
+      <li><a href="#cases">Cases</a></li>
+      <li><a href="#contact">Contacts</a></li>
+      <li><a href="#form" class="nav-cta">Discuss your request</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="index_new.html" class="nav-lang" hreflang="ru" lang="ru">RU</a>
+      <button class="hamburger" id="burger" type="button" aria-label="Menu" aria-controls="navMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-wrap">
+    <div class="hero-content">
+      <span class="hero-tag">Personal concierge service</span>
+      <h1 class="hero-h1">
+        Make time for what matters.
+        <em>Leave the arrangements to us.</em>
+      </h1>
+      <p class="hero-p">Sentra offers a personal concierge service and remote assistant support. We help with personal and business tasks in Russia and abroad, and organise tailor-made trips and private events from start to finish.</p>
+      <p class="hero-p"><strong>Contact us for a one-off task without a subscription or for ongoing support.</strong></p>
+      <div class="hero-btns">
+        <a href="#form" class="btn-gold">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Discuss your request
+        </a>
+        <a href="https://t.me/sentra_concierge" class="btn-ghost" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.17 13.879l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.978.68z"/></svg>
+          Contact via Telegram
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="hero-collage.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-inner">
+      <span class="sec-tag">About us</span>
+      <h2 class="sec-h2">A service that understands<br>the value of your time</h2>
+      <div class="gold-bar"></div>
+      <p style="margin-top:28px;">Sentra gives you more time by taking care of everyday arrangements. We provide remote assistant support for personal and business tasks, including requests that need a more tailored approach.</p>
+      <p>We organise tailor-made trips and private events from start to finish. We plan itineraries, find venues, handle bookings and coordinate the details. We treat every request as confidential.</p>
+      <ul class="about-bullets">
+        <li>
+          <div class="b-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          Confidentiality
+        </li>
+        <li>
+          <div class="b-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          Remote assistant support
+        </li>
+        <li>
+          <div class="b-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          Help with unusual requests
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="svc-top">
+      <div>
+        <span class="sec-tag">Services</span>
+        <h2 class="sec-h2">What we take care of</h2>
+      </div>
+      <p class="svc-top-r">We can take on a single request or handle the arrangements for a whole trip or private event.</p>
+    </div>
+    <div class="acc">
+
+      <div class="acc-item open">
+        <button class="acc-head" type="button" aria-expanded="true">
+          <span class="acc-num">01</span>
+          <span class="acc-title">Tailor-made travel</span>
+          <span class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body">
+          <ul class="acc-inner">
+            <li>Trip planning and coordination, including custom itineraries</li>
+            <li>Tickets, Fast Track, VIP lounges, airport assistance</li>
+            <li>Hotel, villa and apartment search</li>
+            <li>Help arranging transport for pets, equipment and luggage</li>
+            <li>Help comparing travel insurance options</li>
+            <li>Private aviation options</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" type="button" aria-expanded="false">
+          <span class="acc-num">02</span>
+          <span class="acc-title">Leisure, lifestyle and personal care</span>
+          <span class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body">
+          <ul class="acc-inner">
+            <li>Restaurant, spa, bathhouse and fitness bookings</li>
+            <li>Excursions, museums, cultural routes, guides and themed tours</li>
+            <li>Sourcing gifts, flowers and other items, including from abroad</li>
+            <li>Help finding a doctor or clinic and arranging appointments or check-ups</li>
+            <li>Help finding nurseries, schools and tutors</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" type="button" aria-expanded="false">
+          <span class="acc-num">03</span>
+          <span class="acc-title">Transfers and car rental</span>
+          <span class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body">
+          <ul class="acc-inner">
+            <li>Transfers to and from airports, hotels and event venues</li>
+            <li>Taxi bookings and car rental with or without a driver</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" type="button" aria-expanded="false">
+          <span class="acc-num">04</span>
+          <span class="acc-title">Business and personal support</span>
+          <span class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body">
+          <ul class="acc-inner">
+            <li>Remote assistant support: organising meetings, finding information and liaising with contractors</li>
+            <li>Help with translations, official certificates and apostilles</li>
+            <li>Contractor sourcing, analytics, research compilations</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" type="button" aria-expanded="false">
+          <span class="acc-num">05</span>
+          <span class="acc-title">Event organisation</span>
+          <span class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body">
+          <ul class="acc-inner">
+            <li>Private parties, birthdays, family celebrations</li>
+            <li>Vendor sourcing, agreeing terms and event coordination</li>
+            <li>Sourcing gifts for guests</li>
+            <li>Venue search and booking</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TARIFFS -->
+<section class="tariffs" id="tariffs">
+  <div class="wrap">
+    <span class="sec-tag">Pricing</span>
+    <h2 class="sec-h2">Service formats</h2>
+    <p class="tariffs-sub">Choose the one that fits your pace of life.</p>
+
+    <div class="oneoff-box">
+      <div class="tariffs-conditions">
+        <h3>One-off tasks and projects</h3>
+        <p>You can contact us without a subscription. We will clarify what you need, then agree the price and timing with you.</p>
+      </div>
+      <div class="one-off">
+        <div class="one-off-item">
+          <span class="one-off-label">One-off task</span>
+          <div class="one-off-price">from RUB&nbsp;5,000</div>
+          <p class="one-off-desc">We agree a fixed price after discussing the task. We quote multi-step projects separately.</p>
+        </div>
+        <div class="one-off-item">
+          <span class="one-off-label">Sourcing and market research</span>
+          <div class="one-off-price">Paid</div>
+          <p class="one-off-desc">We find options based on your criteria. Where needed, we compare terms and verify information. Pricing depends on the scope.</p>
+        </div>
+        <div class="one-off-item">
+          <span class="one-off-label">Initial consultation</span>
+          <div class="one-off-price">Free, up to 30&nbsp;minutes.</div>
+          <p class="one-off-desc">We discuss your request and define the scope of work.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tariffs-grid">
+      <article class="plan">
+        <h3 class="plan-label">SOLO</h3>
+        <div class="plan-price">RUB&nbsp;60,000</div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-params">
+          <li><strong>Requests</strong>up to 25 per month</li>
+          <li><strong>Hours</strong>Mon–Fri, 10:00–19:00</li>
+          <li><strong>Support</strong>on request</li>
+        </ul>
+        <ul class="plan-examples">
+          <li>Restaurant bookings, theatre and event tickets</li>
+          <li>Flight and rail ticket search</li>
+          <li>Hotel search and booking</li>
+          <li>Curated recommendations</li>
+          <li>Salon, spa or doctor appointments</li>
+          <li>Flower and gift sourcing</li>
+          <li>Taxi and transfers</li>
+        </ul>
+      </article>
+      <article class="plan">
+        <h3 class="plan-label">CLUB</h3>
+        <div class="plan-price">RUB&nbsp;100,000</div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-params">
+          <li><strong>Requests</strong>up to 25 per month</li>
+          <li><strong>Hours</strong>Mon–Sat, 9:00–21:00</li>
+          <li><strong>Support</strong>priority handling</li>
+        </ul>
+        <ul class="plan-examples">
+          <li>Full trip management: itinerary, hotels, restaurants, transfers</li>
+          <li>Birthday: venue, decor, gifts</li>
+          <li>Accommodation: villas, apartments, boutique hotels</li>
+          <li>Fast Track and airport meet and greet</li>
+          <li>Contractor sourcing based on your criteria</li>
+          <li>Sourcing items abroad</li>
+        </ul>
+      </article>
+      <article class="plan">
+        <h3 class="plan-label">PRIVATE</h3>
+        <div class="plan-price">RUB&nbsp;140,000</div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-params">
+          <li><strong>Requests</strong>Unlimited</li>
+          <li><strong>Hours</strong>agreed individually</li>
+          <li><strong>Manager</strong>Dedicated manager</li>
+        </ul>
+        <p class="plan-private-text">You have one point of contact for all requests. We take your preferences into account, including your favourite hotels and restaurants.</p>
+        <ul class="plan-disc">
+          <li><span>3 months, one-time payment</span> <span class="discount-val">−10%</span></li>
+          <li><span>6 months, one-time payment</span> <span class="discount-val">−20%</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="tariffs-extra">
+      <div class="tariffs-box">
+        <h3>Additional users</h3>
+        <p>Each plan covers requests from one person. Each additional user costs 20% of the monthly plan price.</p>
+      </div>
+      <div class="tariffs-box">
+        <p>Get in touch to discuss a request or find the right service format.</p>
+        <a href="#form" class="btn-gold"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Discuss your request</a>
+      </div>
+    </div>
+
+    <div class="tariffs-conditions">
+      <h3>Terms</h3>
+      <ul>
+        <li>We reply within one business day and agree a completion time once we have clarified the request.</li>
+        <li>Once per subscription term, you can carry unused requests over to the next month of service. Otherwise, requests expire at the end of the month.</li>
+        <li>Supplier and contractor charges are separate from Sentra's service fee.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="cases" id="cases">
+  <div class="wrap">
+    <span class="sec-tag">Our work</span>
+    <h2 class="sec-h2">Tasks we have solved</h2>
+    <div class="cases-grid">
+      <article class="case-card">
+        <span class="case-num">01</span>
+        <span class="case-tag">Events</span>
+        <h3 class="case-title">Alumni Reunion in Dubai</h3>
+        <p class="case-context"><span class="case-lbl">Context:</span> 25 people, 3 days. Participants — senior executives and international business owners, some with partners and children.</p>
+        <p class="case-done"><span class="case-lbl">What was done:</span> Full event cycle — three-day programme, logistics, venues, yacht rental, budget, coordination of a diverse group's wishes.</p>
+        <blockquote class="case-quote">&quot;Original and stylish ideas without overload. We had a wonderful time.&quot;</blockquote>
+      </article>
+      <article class="case-card">
+        <span class="case-num">02</span>
+        <span class="case-tag">Complex logistics</span>
+        <h3 class="case-title">Oversized bicycle: Spain to Italy</h3>
+        <p class="case-context"><span class="case-lbl">Context:</span> A bicycle in a non-standard box — all standard courier services refused due to size and weight.</p>
+        <p class="case-done"><span class="case-lbl">What was done:</span> We researched independent couriers in Europe. The client dropped the bike off at one hotel and picked it up at another.</p>
+        <blockquote class="case-quote">&quot;A seamless and straightforward experience.&quot;</blockquote>
+      </article>
+      <article class="case-card">
+        <span class="case-num">03</span>
+        <span class="case-tag">Travel</span>
+        <h3 class="case-title">Family New Year trip: Shanghai and Singapore</h3>
+        <p class="case-context"><span class="case-lbl">Context:</span> Five people, two countries, New Year holidays.</p>
+        <p class="case-done"><span class="case-lbl">What was done:</span> Entry and exit QR codes, event tickets and transfers. Real-time online support throughout the entire trip.</p>
+        <blockquote class="case-quote">&quot;Thank you for the incredible help! It was simply magnificent.&quot;</blockquote>
+      </article>
+      <article class="case-card">
+        <span class="case-num">04</span>
+        <span class="case-tag">Force majeure</span>
+        <h3 class="case-title">Recovering a QR code on the day of departure</h3>
+        <p class="case-context"><span class="case-lbl">Context:</span> Phone with Covid QR code broke down. Paper copy was abroad. Hard deadline: needed to return to studies.</p>
+        <p class="case-done"><span class="case-lbl">What was done:</span> We restored the code in time. The client returned to studies on schedule.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+
+      <div class="contact-left">
+        <span class="sec-tag">Contacts</span>
+        <h2 class="sec-h2">Ready to hand the routine to professionals?</h2>
+        <div class="gold-bar"></div>
+        <p>Tell us what you need help with. We will clarify the details and suggest how we can help.</p>
+        <div class="c-links">
+          <a href="tel:+79684284858" class="c-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.790 19.790 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.31 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.910 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +7&nbsp;(968)&nbsp;428-48-58
+          </a>
+          <a href="tel:+79035997764" class="c-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.790 19.790 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.31 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.910 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +7&nbsp;(903)&nbsp;599-77-64
+          </a>
+          <a href="mailto:sentraconcierge&#64;mail.ru" class="c-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            sentraconcierge&#64;mail.ru
+          </a>
+          <a href="https://t.me/sentra_concierge" class="c-link" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.17 13.879l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.978.68z"/></svg>
+            &#64;sentra_concierge
+          </a>
+          <a href="https://t.me/sentra_co" class="c-link" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.17 13.879l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.978.68z"/></svg>
+            Telegram channel: t.me/sentra_co
+          </a>
+          <span class="c-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            We work worldwide
+          </span>
+        </div>
+        <a href="https://t.me/sentra_concierge" class="btn-gold" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.17 13.879l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.978.68z"/></svg>
+          Write on Telegram
+        </a>
+      </div>
+
+      <div class="contact-form" id="form">
+        <h3 class="form-title">Discuss your request</h3>
+        <form id="contactForm">
+          <div class="field">
+            <label for="fname">Your name</label>
+            <input type="text" id="fname" name="name" placeholder="What should we call you?" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="femail">Your email</label>
+            <input type="email" id="femail" name="email" placeholder="example&#64;mail.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="ftask">Brief description</label>
+            <textarea id="ftask" name="task" placeholder="Describe your request in any form..." required></textarea>
+          </div>
+          <label class="consent" for="fconsent">
+            <input type="checkbox" id="fconsent" name="consent" value="yes" required>
+            <span>I <a href="soglasie.html" target="_blank" hreflang="ru">consent to the processing of my personal data</a> in order to receive a reply to my request</span>
+          </label>
+          <button type="submit" class="btn-gold form-submit">Discuss your request</button>
+          <p class="form-note">The form opens your email app. Send the prepared email so we can receive your request.</p>
+          <p class="form-note">We reply within one business day</p>
+          <p class="form-privacy"><a href="policy.html">Privacy Policy</a></p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <a href="#home" class="footer-logo">Sentra <em>Concierge</em></a>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#tariffs">Pricing</a>
+        <a href="#cases">Cases</a>
+        <a href="#contact">Contacts</a>
+      </div>
+      <p class="footer-copy">© 2026, Sentra Concierge. Created by Anna Mishchikina.</p>
+      <div class="footer-legal">
+        <a href="policy.html">Privacy Policy</a>
+        <a href="oferta.html">Public Offer</a>
+        <a href="agreement.html">Website Terms of Use</a>
+        <a href="soglasie.html">Consent to Personal Data Processing</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Mobile menu
+(function () {
+  var nav = document.querySelector('nav');
+  var burger = document.getElementById('burger');
+  if (!nav || !burger) return;
+  burger.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('.nav-menu a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+
+// Accordion
+(function () {
+  var items = document.querySelectorAll('.acc-item');
+  function fit(item) {
+    var body = item.querySelector('.acc-body');
+    body.style.maxHeight = item.classList.contains('open') ? body.scrollHeight + 'px' : '0px';
+  }
+  items.forEach(function (item) {
+    var btn = item.querySelector('.acc-head');
+    btn.addEventListener('click', function () {
+      var wasOpen = item.classList.contains('open');
+      items.forEach(function (i) {
+        i.classList.remove('open');
+        i.querySelector('.acc-head').setAttribute('aria-expanded', 'false');
+        fit(i);
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        fit(item);
+      }
+    });
+    fit(item);
+  });
+  window.addEventListener('resize', function () { items.forEach(fit); });
+  window.addEventListener('load', function () { items.forEach(fit); });
+})();
+
+// Form -> mailto (only with consent)
+(function () {
+  var form = document.getElementById('contactForm');
+  if (!form) return;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function stamp() {
+    var d = new Date();
+    var off = -d.getTimezoneOffset();
+    var sign = off >= 0 ? '+' : '-';
+    off = Math.abs(off);
+    return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' +
+      pad(d.getHours()) + ':' + pad(d.getMinutes()) +
+      ' (UTC' + sign + pad(Math.floor(off / 60)) + ':' + pad(off % 60) + ')';
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var consent = document.getElementById('fconsent');
+    // Never build the email without valid fields and a ticked consent box.
+    if (!form.checkValidity() || !consent.checked) {
+      form.reportValidity();
+      return;
+    }
+    var name  = document.getElementById('fname').value.trim();
+    var email = document.getElementById('femail').value.trim();
+    var task  = document.getElementById('ftask').value.trim();
+    var body = 'Name: ' + name + '\n' +
+               'Email: ' + email + '\n' +
+               'Request: ' + task + '\n\n' +
+               'Согласие на обработку персональных данных: дано, ' + stamp() + ', редакция от 07.12.2026';
+    window.location.href = 'mailto:' + 'sentraconcierge' + String.fromCharCode(64) + 'mail.ru' +
+      '?subject=' + encodeURIComponent('Request from the Sentra Concierge website') + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
