@@ -429,7 +429,7 @@ function viewItem(v, i) {
     try { await setPicture(i, f.files[0]); } catch (e) { toast(fullDisk(e) ? 'На телефоне не хватает места' : 'Не удалось открыть картинку'); }
     render();
   }; f.click(); };
-  $('#preview').onclick = async e => { const b = e.currentTarget; b.disabled = true; b.textContent = 'Ищу…'; if (!await fetchPreview(i)) toast('Сайт не отдал картинку. Можно добавить скриншот.'); if (shown === '#/i/' + i.id) render(); };
+  $('#preview').onclick = async e => { const b = e.currentTarget; b.disabled = true; b.textContent = 'Ищу…'; const got = await fetchPreview(i); if (got === 'limit') toast('Бесплатный лимит картинок исчерпан. Попробуйте позже или добавьте скриншот.', null, 5000); else if (!got) toast('Сайт не отдал картинку. Можно добавить скриншот.', null, 5000); if (shown === '#/i/' + i.id) render(); };
   if ($('#share')) $('#share').onclick = async () => {
     const data = { title: label(i) };
     if (i.url) data.url = i.url;
@@ -445,6 +445,7 @@ function viewItem(v, i) {
 async function fetchPreview(i) {
   try {
     const res = await fetch('https://api.microlink.io/?url=' + encodeURIComponent(i.url), { signal: AbortSignal.timeout(20000) });
+    if (res.status === 429) return 'limit';
     const { status, data } = await res.json();
     if (status !== 'success') return false;
     if (!i.title && data.title) i.title = data.title;
